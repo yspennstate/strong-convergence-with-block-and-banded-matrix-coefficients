@@ -1,0 +1,625 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+\setlength{\emergencystretch}{1.6em}
+\hypersetup{pdftitle={Strong convergence with block and banded matrix coefficients},
+  pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{remark}{Remark}{Remarks}
+\crefname{definition}{Definition}{Definitions}
+\crefname{figure}{Figure}{Figures}
+\crefname{section}{Section}{Sections}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hX}{\widehat X}
+\newcommand{\lmax}{\lambda_{\max}}
+\newcommand{\Med}{\mathfrak m}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\title{Strong convergence with block and banded matrix coefficients}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of
+Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Independent GUE matrices or Haar unitaries $X^N$ of size $N$ converge strongly to a free family $x$, which means that $\norm{P(X^N)}\to\norm{P(x)}$ for every noncommutative polynomial $P$. Chen, Garza-Vargas and van Handel proved this for polynomials of bounded degree whose matrix coefficients have dimension $e^{o(N)}$, and earlier work shows that it can fail at dimension $e^{cN^2}$ for every $c>0$. What happens in between is a question of Pisier. We show that the total dimension is not the obstruction. Strong convergence holds when the coefficients are block diagonal with $e^{o(N^2)}$ different blocks of size $e^{o(N)}$. For blocks of size $o(N)$ it holds for any number of blocks, uniformly over all coefficients. It fails in general for $e^{cN^2}$ blocks of size $\delta N$. The positive results extend to band matrices, which can be irreducible. A polynomial chosen after $X^N$ is seen can violate strong convergence only if the choice carries information of order $N^2$ about $X^N$. The case of a general irreducible family of dimension $e^{N^\alpha}$, $1<\alpha<2$, remains open.
+\end{abstract}
+
+\noindent\emph{2020 Mathematics Subject Classification.} 60B20, 46L54, 46L07.
+
+\noindent\emph{Keywords.} Strong convergence, random matrices, matrix coefficients, free probability, concentration of measure.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}\label{sec:question}
+Fix a number $g$ of variables. For each $N$ let $X^N=(X^N_1,\dots,X^N_g)$ be one of the following random tuples.
+\begin{itemize}
+\item[(G)] The $X^N_i$ are independent matrices from the Gaussian unitary ensemble (GUE), that is, self-adjoint Gaussian matrices whose law is invariant under unitary conjugation, normalised by $\EE|(X^N_i)_{ab}|^2=1/N$.
+\item[(H)] The $X^N_i$ are independent Haar distributed elements of the unitary group $U(N)$.
+\end{itemize}
+The limiting tuple $x=(x_1,\dots,x_g)$ is a free semicircular family in case (G) and a family of free Haar unitaries in case (H), in a $C^*$-algebra $\cA$ with a faithful trace. No assumption is made on the joint law of $X^N$ for different $N$.
+
+A polynomial of degree at most $d$ with coefficients in $M_D(\CC)$ is a sum $P=\sum_wA_w\otimes w$ over words $w$ of length at most $d$ in the letters $x_i,x_i^*$, with $A_w\in M_D(\CC)$. We call $D$ its coefficient dimension, and we write $P(X^N)\in M_D(\CC)\otimes M_N(\CC)$ and $P(x)\in M_D(\CC)\otimes\cA$ for its values. Strong convergence of $X^N$ to $x$ is the statement that $\norm{P(X^N)}\to\norm{P(x)}$ almost surely for each fixed $P$. It is due to Haagerup and Thorbj{\o}rnsen~\cite{HT05} in case (G) and to Collins and Male~\cite{CM14} in case (H). The question is how fast the coefficient dimension $D_N$ of a sequence $P_N$ may grow if one still wants
+\begin{equation}\label{eq:sc}
+ \norm{P_N(X^N)}=(1+o(1))\,\norm{P_N(x)}\qquad\text{almost surely.}
+\end{equation}
+
+Pisier~\cite{Pis14} proved in case (G) that \eqref{eq:sc} holds up to a factor $2$ when $D_N=e^{o(N)}$, and he observed that it can fail when $D_N=e^{CN^2}$ with a large constant $C$; a proof of the second statement is written out in \cite[Appendix~A]{CGvH}. In case (G) and for $D_N=o(N^{1/4})$, \eqref{eq:sc} itself was obtained in \cite[Section~7]{Pis14}; see \cite[Remark~1.3]{CGvH}. The dimension for which \eqref{eq:sc} is known was then increased in several steps. Collins, Guionnet and Parraud~\cite{CGP22} and Bandeira, Boedihardjo and van Handel~\cite{BBvH23} reached powers of $N$ in case (G), and Parraud~\cite{Par22} did so in case (H). Bordenave and Collins~\cite{BC24} obtained $e^{N^\kappa}$ with a small $\kappa>0$, Magee and de la Salle~\cite{MdlS} obtained $e^{N^{1/2-o(1)}}$, and Parraud~\cite{Par24} obtained $e^{o(N^{2/3})}$. Chen, Garza-Vargas and van Handel~\cite[Corollary~1.2 and Remark~1.6]{CGvH} proved it for all $D_N=e^{o(N)}$, in both cases. They explain that trace methods cannot go further, and they call the question of what happens for larger $D_N$ ``a tantalizing question of Pisier'' \cite[\S1.3.1]{CGvH}; see also \cite[\S6.6]{vH25}. In \cite{Shm} it is shown that for every $c>0$ the convergence \eqref{eq:sc} fails for some $P_N$ of bounded degree with $D_N\le e^{cN^2}$. So $\log D_N=o(N^2)$ is necessary in general, and for general coefficients the range between $\log D_N=o(N)$ and $\log D_N=o(N^2)$ is open.
+
+\subsection{Results}\label{sec:results}
+We prove \eqref{eq:sc} in part of this range, under assumptions on the structure of the coefficients and not on their total dimension.
+
+\begin{definition}\label{def:block}
+A polynomial $P$ is \emph{$(M,b)$-block diagonal} if, in some orthonormal basis of the coefficient space, its coefficients are block diagonal with common blocks of size at most $b$, and at most $M$ of these blocks are different. In other words, $P$ is unitarily equivalent to a direct sum of copies of polynomials $P^{(1)},\dots,P^{(M)}$ with coefficient dimensions at most $b$. The \emph{width} of $P$ is the smallest $w$ such that $(A_v)_{ij}=0$ for every coefficient $A_v$ and all $i,j$ with $|i-j|>w$.
+\end{definition}
+
+The finest such decomposition has one block for each irreducible representation of the $C^*$-algebra generated by the coefficients. If this algebra has at most $M$ inequivalent irreducible representations, all of dimension at most $b$, then $P$ is $(M,b)$-block diagonal.
+
+\begin{theorem}\label{thm:blocks}
+Let $P_N\neq0$ be $(M_N,b_N)$-block diagonal polynomials of degree at most $d$. If
+\[
+ \log M_N=o(N^2)\qquad\text{and}\qquad\log b_N=o(N),
+\]
+then \eqref{eq:sc} holds.
+\end{theorem}
+
+For example, $P_N$ may have $e^{N^{3/2}}$ blocks of size $e^{\sqrt N}$, and then $\log D_N$ is of order $N^{3/2}$. When the blocks are smaller than $N$ there is no restriction on their number, and the coefficients need not be chosen in advance. Let $\cP_b$ be the set of all nonzero polynomials of degree at most $d$ with coefficients in $M_b(\CC)$.
+
+\begin{theorem}\label{thm:small}
+\begin{enumerate}
+\item[(i)] For every $\eps\in(0,1)$ there is $\delta=\delta(\eps,g,d)>0$ such that, if $1\le b_N\le\max(1,\delta N)$, then almost surely for all large $N$
+\[
+ 1-\eps\le\frac{\norm{P(X^N)}}{\norm{P(x)}}\le1+\eps\qquad\text{for all }P\in\cP_{b_N}.
+\]
+\item[(ii)] There is a constant $C=C(g,d)$ such that, if $b_N=o(N)$, then almost surely for all large $N$
+\[
+ \sup_{P\in\cP_{b_N}}\frac{\norm{P(X^N)}}{\norm{P(x)}}\le1+\frac{C}{\log^2(N/b_N)} .
+\]
+\end{enumerate}
+The same bounds hold for all direct sums of finitely many elements of $\cP_{b_N}$.
+\end{theorem}
+
+The last sentence follows from the first two parts, because the norm of a direct sum is the largest norm of a summand. In the language of operator spaces, let $E\subset\cA$ be the span of the words of length at most $d$ and let $u_N\colon E\to M_N(\CC)$ be the linear map that sends $w(x)$ to $w(X^N)$. Pisier~\cite[Section~7]{Pis14} studied the norms of $u_N$ at matrix levels that grow with $N$. The supremum in (ii) is the norm at level $b_N$, and \cref{thm:small} says that this norm tends to $1$ for $b_N=o(N)$. By a lemma of Smith~\cite{Smi83} the norm of $u_N$ at level $N$ is its completely bounded norm.
+
+The condition on $M_N$ in \cref{thm:blocks} and the condition on $b_N$ in \cref{thm:small} cannot be relaxed in order. The construction of \cite{Shm} gives the following.
+
+\begin{proposition}\label{prop:sharp}
+For every $\delta\in(0,1)$ there are $d$, a constant $c=c(\delta)$ and polynomials $P_N$ in two variables of degree at most $d$ that are $(M_N,b_N)$-block diagonal with $M_N\le e^{cN^2}$ and $b_N\le\delta N$ for all large $N$, such that almost surely $\liminf_N\norm{P_N(X^N)}/\norm{P_N(x)}>2$. Moreover $c(\delta)\to0$ as $\delta\to0$.
+\end{proposition}
+
+We do not know whether the condition $\log b_N=o(N)$ in \cref{thm:blocks} can be relaxed. \Cref{fig:regions} shows what is known.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[black!10] (0,0) rectangle (3,4.4);
+\fill[black!10] (3,0) rectangle (6,2.6);
+\fill[black!45] (3,2.6) rectangle (9,4.4);
+\fill[black!45] (9,0) rectangle (10.6,4.4);
+\draw (0,0) rectangle (10.6,4.4);
+\draw (3,2.6)--(9,2.6);
+\draw (6,0)--(6,2.6);
+\draw (3,2.6)--(3,4.4);
+\draw (9,0)--(9,2.6);
+\node[align=center] at (1.5,3.4) {holds\\(\cref{thm:small})};
+\node[align=center] at (3,1.3) {holds (\cref{thm:blocks})};
+\node[align=center] at (7.5,1.3) {open};
+\node[align=center,fill=white,inner sep=2pt] at (6.8,3.5) {can fail (\cref{prop:sharp})};
+\foreach \x/\t in {0/$1$,3/$\delta N$,6/$e^{cN}$,9/$e^{cN^2}$} \node[below] at (\x,0) {\t};
+\foreach \y/\t in {0/$1$,2.6/$e^{cN^2}$} \node[left] at (0,\y) {\t};
+\node[below] at (5.3,-0.55) {size of the blocks};
+\node[rotate=90] at (-1.25,2.2) {number of blocks};
+\end{tikzpicture}
+\caption{Strong convergence for block diagonal coefficients of bounded degree. The boundaries indicate orders of magnitude. The positive statements hold for $o(N)$, $e^{o(N)}$ and $e^{o(N^2)}$ in place of $\delta N$, $e^{cN}$ and $e^{cN^2}$, and the negative ones for every $\delta$, $c>0$ and degrees that depend on $\delta$ and $c$. The case of one block at size $e^{cN^2}$ is \cite[Theorem~1.1]{Shm}.}\label{fig:regions}
+\end{figure}
+
+Block diagonal coefficients of small block size are far from irreducible. The next result covers some irreducible coefficients of large dimension.
+
+\begin{theorem}\label{thm:band}
+Let $P_N\ne0$ be polynomials of degree at most $d$ with coefficients in $M_{D_N}(\CC)$ and width at most $w_N$, where $w_N\ge1$.
+\begin{enumerate}
+\item[(i)] If $\log D_N=o(N^2)$ and $\log(1+w_N)=o(N)$, then \eqref{eq:sc} holds.
+\item[(ii)] If $w_N=o(N)$, then \eqref{eq:sc} holds for every choice of $D_N$, uniformly over all polynomials of degree at most $d$ and width at most $w_N$. The ratio $\norm{P(X^N)}/\norm{P(x)}$ is then at most $1+C\log^{-2}(N/w_N)$ for all these $P$ and all large $N$, almost surely, with $C=C(g,d)$.
+\end{enumerate}
+\end{theorem}
+
+For instance, let one coefficient be a diagonal matrix with distinct entries and another one the nearest neighbour shift. A matrix that commutes with both is diagonal and has equal diagonal entries, so the family is irreducible, and it has width $1$ in every dimension.
+
+The last result bounds what a polynomial that is chosen after $X^N$ is seen must know about $X^N$. For random variables $A,B$ we write $I(A;B)$ for their mutual information in nats, the relative entropy of the joint law with respect to the product of the marginal laws, which may be infinite.
+
+\begin{theorem}\label{thm:info}
+Let $\log b_N=o(N)$, and let $P_N$ be a random element of $\bigcup_{b\le b_N}\cP_b$ defined on the same probability space as $X^N$. For every $\eps\in(0,1)$ there are $c>0$ and $N_0$, which do not depend on the joint laws, such that for $N\ge N_0$
+\[
+ \PP\big(\norm{P_N(X^N)}>(1+\eps)\norm{P_N(x)}\big)\le\frac{I(P_N;X^N)+\log2}{cN^2}+e^{-cN}.
+\]
+In particular $\norm{P_N(X^N)}/\norm{P_N(x)}\to1$ in probability if $I(P_N;X^N)=o(N^2)$.
+\end{theorem}
+
+If the relative excess is at least $\eps$ with probability at least $p$, the choice must therefore carry at least $c'N^2$ nats, where $c'>0$ depends on $p$ and $\eps$. This order is attained. In \cref{prop:sharp} choose the first block of $P_N$ on which $\norm{P_N(X^N)}$ is attained. This choice has at most $e^{cN^2}$ values, so its information is at most $cN^2$. A choice among $e^{o(N^2)}$ given polynomials has information $o(N^2)$, so \cref{thm:info} contains the statement of \cref{thm:blocks} with convergence in probability.
+
+\subsection{Idea of the proof}\label{sec:idea}
+For one polynomial with coefficients of dimension $e^{o(N)}$ the theorem of \cite{CGvH} gives the norm, and concentration of measure says that an excess of $\eps$ has probability $e^{-c\eps^2N}$. A union bound over $e^{o(N^2)}$ blocks needs $e^{-cN^2}$. The norm of $P(X^N)$ is attained at a vector in $\CC^D\otimes\CC^N$. If this vector has Schmidt rank $r$ and all its Schmidt coefficients are comparable to $r^{-1/2}$, then its quadratic form is a Lipschitz function of $X^N$ with a constant that is smaller by a factor $r^{-1/2}$ than that of the norm, and for large $N$ the probability improves to $e^{-c\eps^2Nr}$. For $r\ge\gamma N$ this beats $e^{o(N^2)}$. For $r\le\gamma N$ we compress the coefficients to the support of the vector and get a polynomial with coefficients in $M_r(\CC)$. A net for all such polynomials has $e^{O(r^2)}$ elements, and $r^2\le\gamma Nr$, so a union bound over the net works regardless of the number and size of the original blocks. That a nearly optimal vector with comparable Schmidt coefficients exists follows by cutting the vector into dyadic pieces, which interact little when their scales are far apart (\cref{sec:loc}). The same cutting argument, applied to the band structure and to the length of words in the free group, gives \cref{thm:band} and the lower bounds.
+
+The proof uses the theorem of \cite{CGvH} only through the median of $\norm{P(X^N)}$. A nonlinear use of concentration for vectors with restricted structure is common in random matrix theory; for the maximally entangled vector, which has rank $N$, Pisier used the bound $e^{-cN^2}$ for Haar unitaries in \cite[proof of Lemma~1.9]{Pis12}. We are not aware of an earlier use of the ranks between $1$ and $N$. Before this work \eqref{eq:sc} was known for blocks of dimension $o(\sqrt N)$ in any number, by a net over all coefficients \cite[Remark~5.4]{Shm}, which in case (H) uses \cite[Remark~1.6]{CGvH}, and for total dimension $e^{o(N)}$ by \cite{CGvH}. For $b_N\le N^{1/2-\alpha}$ with $\alpha>0$ that direct argument, with the quantitative bounds of \cite{CGvH}, gives an excess that is a power of $1/N$, which is better than (ii) of \cref{thm:small}. The bound (ii) is of interest when $b_N$ is larger than $\sqrt N$. A net over the whole unit ball of the coefficients appears already in \cite[Lemma~7.9]{Pis14}, where the size of the coefficients is at most a small power of $N$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Words}\label{sec:words}
+Let $\cW$ be the set of words of length at most $d$ in $x_1,\dots,x_g$ in case (G), and the set of reduced words of length at most $d$ in $x_1^{\pm1},\dots,x_g^{\pm1}$ in case (H). Since $x_i=x_i^*$ in case (G) and $x_ix_i^*=x_i^*x_i=1$ in case (H), and the same relations hold for $X^N$, every polynomial of degree at most $d$ can be written as $\sum_{w\in\cW}A_w\otimes w$ without changing its values. We realise $x$ as follows. In case (H), $x_i=\lambda(a_i)$ is left translation on $\ell^2(\FF_g)$, where $a_1,\dots,a_g$ are free generators. In case (G), $x_i=\ell_i+\ell_i^*$ on the full Fock space over $\CC^g$, where $\ell_i$ adds the letter $i$ at the left of a word \cite{VDN92}. In both cases the Hilbert space $\cH$ has an orthonormal basis $(\delta_v)$ indexed by words, reduced words of $\FF_g$ or all words in $g$ letters.
+
+\begin{lemma}\label{lem:coord}
+There is a constant $C_0=C_0(g,d)\ge1$ such that $\norm{A_w}\le C_0\norm{P(x)}$ for every $w\in\cW$, every $D$ and every $P=\sum_{w\in\cW}A_w\otimes w$ with coefficients in $M_D(\CC)$.
+\end{lemma}
+\begin{proof}
+The operators $w(x)$, $w\in\cW$, are linearly independent. In case (H) this holds because $w(x)\delta_e=\delta_w$. In case (G), $w(x)\delta_\varnothing$ is $\delta_w$ plus a combination of shorter words, and one concludes by descending length. So the coordinate functionals on the finite-dimensional space $\spn\{w(x):w\in\cW\}$ are bounded, by $C_0$ say. For unit vectors $\xi,\eta\in\CC^D$ the operator $\sum_w\ip{\xi}{A_w\eta}w(x)$ has norm at most $\norm{P(x)}$, hence $|\ip{\xi}{A_w\eta}|\le C_0\norm{P(x)}$.
+\end{proof}
+
+In particular $P\ne0$ if and only if $P(x)\neq0$. Put
+\begin{equation}\label{eq:B}
+ B=C_0\,|\cW|\,3^d .
+\end{equation}
+If $\norm{P(x)}\le1$, if $Y_1,\dots,Y_g$ are matrices of norm at most $3$, self-adjoint in case (G) and unitary in case (H), then
+\begin{equation}\label{eq:sumB}
+ \norm{P(Y)}\le\sum_{w\in\cW}\norm{A_w}\norm{w(Y)}\le B .
+\end{equation}
+
+We say that $Q$ is self-adjoint if $Q(x)$ is. By linear independence this is a condition on the coefficients, and then $Q(X^N)$ is self-adjoint as well. For any $P$ with coefficients in $M_D(\CC)$ let
+\begin{equation}\label{eq:dil}
+ \widetilde P=\begin{pmatrix}0&P\\P^*&0\end{pmatrix},
+\end{equation}
+a self-adjoint polynomial with coefficients in $M_{2D}(\CC)$ and the same degree. The largest element of the spectrum of $\widetilde P(X^N)$ is $\norm{P(X^N)}$, and $\norm{\widetilde P(x)}=\norm{P(x)}$. We write $\lmax$ for the largest element of the spectrum of a self-adjoint operator.
+
+If $J\colon\CC^{k}\to\CC^D$ is a contraction, we write $J^*PJ$ for the polynomial with coefficients $J^*A_wJ$. Its values are compressions of the values of $P$, so $\norm{(J^*PJ)(x)}\le\norm{P(x)}$ and $\norm{(J^*PJ)(X^N)}\le\norm{P(X^N)}$. The same holds for $J_1^*PJ_2$ with two contractions.
+
+\subsection{Concentration for flat vectors}\label{sec:conc}
+In case (G) let $\hX^N_i$ be the point of the set of self-adjoint matrices of operator norm at most $3$ that is closest to $X^N_i$ in the Hilbert--Schmidt norm $\norm\cdot_2$. The projection to a closed convex set does not increase distances. In case (H) put $\hX^N=X^N$.
+
+\begin{lemma}\label{lem:clip}
+For all large $N$, $\PP(\hX^N\ne X^N)\le g\,e^{-N/3}$.
+\end{lemma}
+\begin{proof}
+Only case (G) needs a proof. The norm $\norm{X^N_i}$ is a function of a standard Gaussian vector in $\RR^{N^2}$ with Lipschitz constant $N^{-1/2}$, and $\EE\norm{X^N_i}\to2$ \cite{HT05}. By the Gaussian concentration inequality \cite[Theorem~5.6]{BLM13}, $\PP(\norm{X^N_i}>3)\le e^{-N(0.9)^2/2}\le e^{-N/3}$ for large $N$.
+\end{proof}
+
+A vector $z\in\CC^D\otimes\CC^N$ is identified with a $D\times N$ matrix. Its Schmidt coefficients are the singular values of this matrix and its Schmidt rank is the rank. We write $\norm z_{\mathrm{op}}$ for the largest Schmidt coefficient. If $z$ is a unit vector of Schmidt rank $r$, then $\norm z_{\mathrm{op}}\ge r^{-1/2}$. For a self-adjoint $Q$ with coefficients in $M_D(\CC)$, an integer $1\le r\le\min(N,D)$ and $\kappa\ge1$ let
+\[
+ F_{Q,r,\kappa}(Y)=\sup\Big\{\ip{z}{Q(Y)z}:\ z\in\CC^D\otimes\CC^N,\ \norm z=1,\ \norm z_{\mathrm{op}}\le\frac{\kappa}{\sqrt r}\Big\}.
+\]
+The set of these $z$ is not empty, and $F_{Q,r,\kappa}\le\lmax(Q(Y))$.
+
+By a median of a random variable $F$ we mean a number $m$ with $\PP(F\le m)\ge\frac12$ and $\PP(F\ge m)\ge\frac12$.
+
+\begin{lemma}\label{lem:conc}
+Let $c_1=(48d^2B^2)^{-1}$, where $d\ge1$. For every self-adjoint $Q$ of degree at most $d$ with $\norm{Q(x)}\le1$, every $r$, $\kappa$ as above, every median $m$ of $F=F_{Q,r,\kappa}(\hX^N)$ and every $t>0$,
+\[
+ \PP(F\ge m+t)\le8\exp\Big(-\frac{c_1t^2Nr}{\kappa^2}\Big).
+\]
+Similarly, if $m$ is a median of $F=\norm{P(\hX^N)}$ with $\norm{P(x)}\le1$, then $\PP(|F-m|\ge t)\le16\exp(-c_1t^2N)$.
+\end{lemma}
+\begin{proof}
+Let $Y,Y'$ be tuples of norm at most $3$ of the type considered, and $\Delta_i=Y_i-Y_i'$. For a word $w$ the difference $w(Y)-w(Y')$ is a sum of at most $d$ terms $U\Delta V$, where $U$ and $V$ are products of letters of $Y$ and of $Y'$, with $\norm U\norm V\le3^{d-1}$ and $\Delta\in\{\Delta_i,\Delta_i^*\}$ for some $i$. If $\norm z=1$ and $\norm z_{\mathrm{op}}\le\kappa r^{-1/2}$, then
+\[
+ |\ip z{(A\otimes U\Delta V)z}|\le\norm A\norm U\,\norm{(1\otimes\Delta V)z}
+ \le\norm A\norm U\norm V\norm z_{\mathrm{op}}\norm\Delta_2 ,
+\]
+because, as a matrix, $(1\otimes\Delta V)z=zV^T\Delta^T$. Summing over words and terms and using \cref{lem:coord},
+\[
+ |F_{Q,r,\kappa}(Y)-F_{Q,r,\kappa}(Y')|\le\frac{dB\kappa}{\sqrt r}\Big(\sum_i\norm{\Delta_i}_2^2\Big)^{1/2}.
+\]
+In case (G), $\hX^N$ is a function of a standard Gaussian vector with Lipschitz constant $N^{-1/2}$. In case (H) we use the concentration inequality of Meckes and Meckes \cite[Corollary~17]{MM13}, by which a function on $U(N)^g$ with Lipschitz constant $\Lambda$ exceeds its mean by $t$ with probability at most $e^{-Nt^2/(12\Lambda^2)}$. In both cases
+\[
+ \PP(F\ge\EE F+t)\le e^{-t^2/(2\sigma^2)},\qquad\PP(F\le\EE F-t)\le e^{-t^2/(2\sigma^2)},\qquad\sigma^2=\frac{6d^2B^2\kappa^2}{Nr}.
+\]
+Since $e^{-2}<\frac12$, the second inequality with $t=2\sigma$ shows that $\EE F\le m+2\sigma$. For $t\ge4\sigma$ we get $\PP(F\ge m+t)\le\PP(F\ge\EE F+t/2)\le e^{-t^2/(8\sigma^2)}$, and for $t<4\sigma$ the bound $8e^{-t^2/(8\sigma^2)}\ge8e^{-2}>1$ is trivial. This is the first claim. For the norm we use $\norm{A\otimes U\Delta V}\le\norm A\norm U\norm V\norm\Delta_2$ in place of the estimate above and argue in the same way on both sides of the median.
+\end{proof}
+
+\subsection{Medians}\label{sec:median}
+Let $\Med_N(k)$ be the supremum of all medians of $\lmax(Q(\hX^N))$ over all self-adjoint $Q$ of degree at most $d$ with $\norm{Q(x)}\le1$ and coefficients in $M_D(\CC)$ with $D\le k$. Since $F_{Q,r,\kappa}\le\lmax(Q)$, every median of $F_{Q,r,\kappa}(\hX^N)$ is at most $\Med_N(k)$ for these $Q$.
+
+\begin{proposition}[Chen, Garza-Vargas and van Handel]\label{prop:median}
+The numbers $\Med_N(k)$ have the following two properties.
+\begin{enumerate}
+\item[(a)] If $\log k_N=o(N)$, then $\limsup_N\Med_N(k_N)\le1$.
+\item[(b)] We have $\Med_N(2N)\le1+\eta$ for all large $N$, depending only on $g$ and $d$, and all $\eta\in[(\log N)^{-2},1]$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(b) By \cite[Theorems~1.1 and~1.5]{CGvH} there is $c=c(g,d)>0$ such that, for $Q$ of degree at most $d$ with coefficient dimension $D$ and $\norm{Q(x)}\le1$,
+\[
+ \PP(\norm{Q(X^N)}\ge1+\eta)\le\frac N{c\eta}\exp\Big(-\frac{cN\eta^2}{\log^2(N\eta^2)}\Big)
+ \quad\text{if}\quad D\le\exp\Big(\frac{cN\eta^2}{\log^2(N\eta^2)}\Big),\ \eta\ge\frac1{c\sqrt N},
+\]
+in case (H), and the same without the factors $\log^2(N\eta^2)$ in case (G). For $D\le2N$ and $\eta\ge(\log N)^{-2}$ the conditions hold for large $N$ and the right side tends to $0$ uniformly. Together with \cref{lem:clip} this gives $\PP(\lmax(Q(\hX^N))\ge1+\eta)<\frac12$ for large $N$, so every median is less than $1+\eta$.
+
+(a) In case (G) suppose that $\Med_N(k_N)>1+\eta$ for infinitely many $N$ and a fixed $\eta>0$. For these $N$ choose $Q_N$ with $\norm{Q_N(x)}\leq1$ such that $\lmax(Q_N(\hX^N))$ has a median above $1+\eta$, and for the other $N$ let $Q_N=1$. By \cite[Corollary~1.2]{CGvH}, $\limsup_N\norm{Q_N(X^N)}\le1$ almost surely, and by \cref{lem:clip} $\PP(\norm{Q_N(\hX^N)}\geq1+\eta)\to0$. This is a contradiction.
+
+In case (H) the statement is \cite[Remark~1.6]{CGvH}, where it is attributed to de la Salle and derived from case (G) by a coupling of Collins and Male~\cite{CM14}. We give the short argument. As in case (G) it is enough to show that $\limsup_N\norm{Q_N(U^N)}\le1$ in probability, for a tuple $U^N$ of independent Haar unitaries and any $Q_N$ of degree at most $d$ with $\norm{Q_N(u)}\le1$ and coefficients in $M_{D_N}(\CC)$, $\log D_N=o(N)$. Here $u$ is the tuple of free Haar unitaries, and $s$ denotes a free semicircular family.
+
+Let $V$ be a Haar unitary, let $\lambda_1<\dots<\lambda_N$ be distributed as the ordered eigenvalues of a GUE matrix, let $0\le\varphi_1\le\dots\le\varphi_N<1$ be such that the $e^{2\pi i\varphi_k}$ are distributed as the eigenvalues of a Haar unitary, and let these three objects be independent. By invariance under unitary conjugation $X=V\diag(\lambda_k)V^*$ is a GUE matrix and $U=V\diag(e^{2\pi i\varphi_k})V^*$ is a Haar unitary. Let $G$ be the distribution function of the semicircle law on $[-2,2]$ and $h(t)=e^{2\pi iG(t)}$, a continuous function on $\RR$. The empirical distribution of the $\lambda_k$ converges weakly in probability to the semicircle law and that of the $\varphi_k$ to the uniform law on $[0,1]$ (for the latter see \cite[Corollary~14]{MM13}). The limits have continuous distribution functions, so the distribution functions converge uniformly, and $\max_k|G(\lambda_k)-k/N|$ and $\max_k|\varphi_k-k/N|$ tend to $0$ in probability. Hence $\norm{U-h(X)}\to0$ in probability. We use $g$ independent copies $(X^N_i,U^N_i)$ of this pair.
+
+Let $0<\eps'<1$ and let $p$ be a polynomial with $|p-h|\le\eps'$ on $[-3,3]$. The law of $G(s_i)$ is uniform, so $h(s_1),\dots,h(s_g)$ are free Haar unitaries. Let $\bar p$ be the polynomial whose coefficients are the complex conjugates of those of $p$, and let $R_N$ be the polynomial obtained from $Q_N$ by replacing each letter $u_i$ by $p(x_i)$ and $u_i^*$ by $\bar p(x_i)$. It has coefficient dimension $D_N$ and bounded degree. The estimate of $w(Y)-w(Y')$ in the proof of \cref{lem:conc}, with the operator norm of $\Delta$, gives
+\[
+ \norm{Q_N(h(s))-R_N(s)}\le dB\eps',\qquad\norm{Q_N(U^N)-R_N(X^N)}\le dB\Big(\eps'+\max_i\norm{U^N_i-h(X^N_i)}\Big)
+\]
+when $\norm{X^N_i}\le3$ for all $i$. So $\norm{R_N(s)}\le1+dB\eps'$. By case (G) of \cite[Corollary~1.2]{CGvH}, applied to $R_N\oplus1$, we have $\limsup_N\norm{R_N(X^N)}\le1+dB\eps'$ almost surely. Therefore $\limsup_N\norm{Q_N(U^N)}\le1+2dB\eps'$ in probability, and $\eps'$ is arbitrary.
+\end{proof}
+
+\section{Localisation}\label{sec:loc}
+
+The following lemma is a discrete form of the localisation formula for Schr\"odinger operators \cite[Section~3.1]{CFKS}. For $L\ge1$ let
+\[
+ \psi(j)=\sqrt{\frac2{L+1}}\,\sin\frac{\pi j}{L+1}\quad(1\le j\le L),\qquad\psi(j)=0\quad\text{for other }j\in\ZZ .
+\]
+
+\begin{lemma}\label{lem:ims}
+Let $T$ be a bounded self-adjoint operator and $v=\sum_{j\in\ZZ}v_j$ a sum of pairwise orthogonal vectors, all but finitely many of them zero. Put $a_h=\sum_j|\ip{v_j}{Tv_{j+h}}|$ for $h\ge1$ and $v^{(k)}=\sum_j\psi(j-k)v_j$ for $k\in\ZZ$. Then $\sum_k\norm{v^{(k)}}^2=\norm v^2$ and
+\begin{equation}\label{eq:ims}
+ \sum_k\ip{v^{(k)}}{Tv^{(k)}}\ge\ip v{Tv}-\frac{\pi^2}{(L+1)^2}\sum_{h\ge1}h^2a_h .
+\end{equation}
+If $\norm v=1$, there is $k$ with $v^{(k)}\ne0$ such that $\ip{v^{(k)}}{Tv^{(k)}}/\norm{v^{(k)}}^2$ is at least the right side of \eqref{eq:ims}.
+\end{lemma}
+\begin{proof}
+Let $c(h)=\sum_j\psi(j)\psi(j+h)$. Then $c(0)=1$, which gives the first claim, and
+\[
+ \sum_k\ip{v^{(k)}}{Tv^{(k)}}=\sum_{i,j}c(i-j)\ip{v_i}{Tv_j}.
+\]
+Since $\psi(0)=\psi(L+1)=0$, we have $\psi(j-1)+\psi(j+1)=2\cos\frac\pi{L+1}\,\psi(j)$ for $1\le j\le L$. Multiplying by $\psi(j)$ and summing gives $c(1)=\cos\frac{\pi}{L+1}$. In $\ell^2(\ZZ)$ we have $1-c(h)=\frac12\norm{\psi-\psi(\cdot+h)}^2$, and the triangle inequality gives
+\[
+ 0\le1-c(h)\le\frac{h^2}2\norm{\psi-\psi(\cdot+1)}^2=h^2\Big(1-\cos\frac\pi{L+1}\Big)\le\frac{\pi^2h^2}{2(L+1)^2}.
+\]
+The difference of the two quadratic forms is at most $2\sum_{h\ge1}(1-c(h))a_h$ in absolute value. This is \eqref{eq:ims}. The last claim follows because the numbers $\norm{v^{(k)}}^2$ sum to $1$.
+\end{proof}
+
+\begin{lemma}\label{lem:flat}
+Let $Q$ be self-adjoint of degree at most $d$ with coefficients in $M_D(\CC)$ and $\norm{Q(x)}\le1$, and let $Y$ be a tuple in $M_N(\CC)$ as in \eqref{eq:sumB}. For every $L\ge1$ there is a unit vector $z\in\CC^D\otimes\CC^N$ of some Schmidt rank $r$ such that
+\[
+ \ip z{Q(Y)z}\ge\lmax(Q(Y))-\frac{12\pi^2B}{(L+1)^2}\qquad\text{and}\qquad\norm z_{\mathrm{op}}\le\frac{\kappa_L}{\sqrt r},\quad\kappa_L=(L+1)2^{L-1}.
+\]
+\end{lemma}
+\begin{proof}
+Let $v$ be a unit eigenvector of $T=Q(Y)$ for $\lmax(T)$, viewed as a $D\times N$ matrix with singular value decomposition $v=\sum_ss\,e_sf_s^T$. For $j\ge0$ let $v_j$ be the part of the sum with $s\in(2^{-j-1},2^{-j}]$. The $v_j$ are pairwise orthogonal, and their sum is $v$ because $s\le1$. Let $\norm\cdot_1$ denote the sum of the singular values. For $i<j$,
+\[
+ |\ip{v_i}{Tv_j}|\le\sum_w\norm{A_w}\norm{w(Y)}\norm{v_i}_1\norm{v_j}_{\mathrm{op}}\le B\,\norm{v_i}_1\norm{v_j}_{\mathrm{op}}\le 2^{1+i-j}B\norm{v_i}^2,
+\]
+by the duality of the trace norm and the operator norm, since $(A\otimes Y)v_j=Av_jY^T$ as a matrix, $\norm{v_j}_{\mathrm{op}}\le2^{-j}$, and $s\le2^{i+1}s^2$ for the singular values $s$ of $v_i$. So $a_h\le2^{1-h}B$ in \cref{lem:ims}, and $\sum_{h\ge1}h^22^{1-h}=12$. Let $z$ be the normalised vector $v^{(k)}$ given by \cref{lem:ims}. The nonzero singular values of $v^{(k)}$ are the numbers $\psi(j-k)s$ with $s$ a singular value of $v_j$ and $k<j\le k+L$. The values of $s$ that occur differ by a factor less than $2^L$, and the values of $\psi$ on $\{1,\dots,L\}$ differ by a factor at most $1/\sin\frac\pi{L+1}\le\frac{L+1}2$. Hence the largest singular value of $z$ is at most $\kappa_L$ times the smallest nonzero one, which is at most $r^{-1/2}$.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+
+\begin{proposition}\label{prop:lower}
+For every $\eps\in(0,1)$, almost surely for all large $N$,
+\[
+ \norm{P(X^N)}\ge(1-\eps)\norm{P(x)}
+\]
+for all $D\ge1$ and all polynomials $P$ of degree at most $d$ with coefficients in $M_D(\CC)$.
+\end{proposition}
+
+For a given sequence $P_N$ such a lower bound is contained in the proof of \cite[Corollary~1.2]{CGvH}, which uses that the $C^*$-algebra generated by $x$ is exact, and \cite[Lemma~5.14]{MdlS} contains a uniform statement of this type for group algebras. Caspers and Chen~\cite[Lemma~6.7]{CC26} prove a uniform bound for a tensor model with a compression to a fixed dimension and a finite net. The proof below has the same two steps, and it obtains the compression directly instead of from exactness.
+
+\begin{lemma}\label{lem:witness}
+For every $\eps\in(0,1)$ there is $K=K(\eps,g,d)$ such that for every $D$ and every $P$ of degree at most $d$ with coefficients in $M_D(\CC)$ there are contractions $J_1,J_2\colon\CC^K\to\CC^D$ with $\norm{(J_1^*PJ_2)(x)}\ge(1-\eps)\norm{P(x)}$.
+\end{lemma}
+\begin{proof}
+Let $\norm{P(x)}=1$ and $T=\widetilde P(x)$, an operator on $\CC^{2D}\otimes\cH$ with $\lmax(T)=\norm T=1$. Let $\cH_n$ be the span of the $\delta_v$ with $v$ of length $n$. A letter changes the length of a word by at most one, so the form $\ip\cdot{T\cdot}$ vanishes between $\CC^{2D}\otimes\cH_m$ and $\CC^{2D}\otimes\cH_n$ if $|m-n|>d$. Take a unit vector $\zeta$ with $\ip\zeta{T\zeta}\ge1-\eps/2$ and with components $\zeta_n$ in $\CC^{2D}\otimes\cH_n$ that vanish for all but finitely many $n$. In \cref{lem:ims} we have $a_h\le\sum_n\norm{\zeta_n}\norm{\zeta_{n+h}}\le1$ for $h\le d$ and $a_h=0$ for $h>d$. Since $\sum_{h\le d}h^2\le d^3$, there is a unit vector $\zeta'$ supported on at most $L$ consecutive lengths $a,\dots,a+L-1$, with $a\ge0$, such that $\ip{\zeta'}{T\zeta'}\ge1-\eps/2-\pi^2d^3/(L+1)^2$. We fix $L=L(\eps,d)$ such that this is at least $1-\eps$.
+
+Let $t=\max(a-d,0)$. Every word $w(x)$ with $w\in\cW$ acts on $\delta_v$ by adding and removing letters at the left end, and it removes at most $d$ of the letters of $v$. If $v$ has length at least $a$, its last $t$ letters are not changed. Therefore the compression of $T$ to $\CC^{2D}\otimes\spn\{\delta_v:a\le|v|<a+L\}$ is a direct sum over the possible values of the last $t$ letters, and one of the summands contains a unit vector $\zeta''$ with $\ip{\zeta''}{T\zeta''}\ge1-\eps$. For a given ending of length $t$ there are at most $K=(2g+1)^{L+d}$ words $v$ with $a\le|v|<a+L$, because at most $L+d-1$ letters are free. Write $\zeta''=(\xi,\eta)$ according to $\CC^{2D}=\CC^D\oplus\CC^D$. Then $\xi$ and $\eta$ have Schmidt rank at most $K$, and
+\[
+ 1-\eps\le\ip{\zeta''}{T\zeta''}=2\operatorname{Re}\ip\xi{P(x)\eta}\le2|\ip\xi{P(x)\eta}|,\qquad2\norm\xi\norm\eta\le1 .
+\]
+Let $J_1,J_2$ be partial isometries from $\CC^K$ to $\CC^D$ whose ranges contain the Schmidt supports of $\xi$ and $\eta$ in $\CC^D$, or are all of $\CC^D$ if $D<K$. Then $\xi=(J_1\otimes1)\xi'$ and $\eta=(J_2\otimes1)\eta'$ with $\norm{\xi'}=\norm\xi$ and $\norm{\eta'}=\norm\eta$, and $|\ip{\xi'}{(J_1^*PJ_2)(x)\eta'}|=|\ip\xi{P(x)\eta}|\ge(1-\eps)\norm{\xi'}\norm{\eta'}$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{prop:lower}]
+Let $K=K(\eps/2,g,d)$, and let $\cP^1$ be the compact set of polynomials $Q$ of degree at most $d$ with coefficients in $M_K(\CC)$ and $\norm{Q(x)}\le1$. For a fixed $Q$, $\norm{Q(X^N)}\to\norm{Q(x)}$ in probability by strong convergence~\cite{HT05,CM14}. By \cref{lem:clip} and the second part of \cref{lem:conc} the probability of a deviation by more than a fixed amount is summable in $N$, so the convergence is almost sure whatever the joint law of the $X^N$ is. If $Q,Q'\in\cP^1$ and $\norm{(Q-Q')(x)}\le\alpha$, then $\norm{(Q-Q')(X^N)}\le\alpha B$ for all large $N$, by \eqref{eq:sumB}. Using finite nets of $\cP^1$ we obtain that almost surely $\norm{Q(X^N)}\ge\norm{Q(x)}-\eps/2$ for all $Q\in\cP^1$ and all large $N$. For $P$ with $\norm{P(x)}=1$ and $Q=J_1^*PJ_2$ from \cref{lem:witness} this gives $\norm{P(X^N)}\ge\norm{Q(X^N)}\ge1-\eps$.
+\end{proof}
+
+\section{Blocks}\label{sec:blocks}
+
+\subsection{Small ranks}\label{sec:smallrank}
+Let $n_d=|\cW|$.
+
+\begin{lemma}\label{lem:small}
+Let $L\ge1$, $\kappa=\kappa_L$, $0<\eta\le1$ and let $1\le R\le N$ be an integer with
+\begin{equation}\label{eq:cond}
+ R\,n_d\log\Big(1+\frac{2B}\eta\Big)\le\frac{c_1\eta^2N}{2\kappa^2}\qquad\text{and}\qquad\Med_N(R)\le1+\eta .
+\end{equation}
+With probability at least $1-8\sum_{r\ge1}\exp(-c_1\eta^2Nr/(2\kappa^2))$, we have $F_{Q,r,\kappa}(\hX^N)\le1+3\eta$ for all $1\le r\le R$ and all self-adjoint $Q$ of degree at most $d$ with coefficients in $M_r(\CC)$ and $\norm{Q(x)}\le1$.
+\end{lemma}
+\begin{proof}
+The self-adjoint polynomials with coefficients in $M_r(\CC)$ form a real vector space of dimension $n_dr^2$, and $\norm{Q(x)}$ is a norm on it. Let $\alpha=\eta/B$. A maximal set of points of the unit ball at mutual distance greater than $\alpha$ has at most $(1+2/\alpha)^{n_dr^2}$ elements, since the balls of radius $\alpha/2$ around them are disjoint and lie in the ball of radius $1+\alpha/2$. For each $Q'$ in this net $\PP(F_{Q',r,\kappa}(\hX^N)>1+2\eta)\le8\exp(-c_1\eta^2Nr/\kappa^2)$ by \cref{lem:conc}. By \eqref{eq:cond} and $r^2\le Rr$, the sum of these probabilities over the net is at most $8\exp(-c_1\eta^2Nr/(2\kappa^2))$. For any $Q$ in the unit ball there is $Q'$ in the net with $\norm{(Q-Q')(x)}\le\alpha$, and then $|F_{Q,r,\kappa}(\hX^N)-F_{Q',r,\kappa}(\hX^N)|\le\norm{(Q-Q')(\hX^N)}\le\alpha B=\eta$ by \eqref{eq:sumB}.
+\end{proof}
+
+\begin{lemma}\label{lem:compress}
+Suppose that the event of \cref{lem:small} holds. Let $P$ be a polynomial of degree at most $d$ with $\norm{P(x)}\le1$, and let $z$ be the vector given by \cref{lem:flat} for $\widetilde P$ and $\hX^N$. If its Schmidt rank $r$ is at most $R$, then
+\[
+ \norm{P(\hX^N)}\le1+3\eta+\frac{12\pi^2B}{(L+1)^2}.
+\]
+\end{lemma}
+\begin{proof}
+Let $J$ be an isometry from $\CC^r$ onto the Schmidt support of $z$ in the coefficient space. Then $z=(J\otimes1)z'$, where $z'$ has the same Schmidt coefficients as $z$, and $Q=J^*\widetilde PJ$ is self-adjoint with coefficients in $M_r(\CC)$ and $\norm{Q(x)}\le1$. Hence $\ip z{\widetilde P(\hX^N)z}=\ip{z'}{Q(\hX^N)z'}\le F_{Q,r,\kappa}(\hX^N)\le1+3\eta$, and $\lmax(\widetilde P(\hX^N))=\norm{P(\hX^N)}$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:blocks}}{Theorem 2}}\label{sec:proofblocks}
+The lower bound is \cref{prop:lower}. For the upper bound let $\norm{P_N(x)}=1$ and $0<\eta\le1$. Choose $L$ with $12\pi^2B/(L+1)^2\le\eta$, put $\kappa=\kappa_L$, and choose $\gamma\in(0,1)$ with
+\begin{equation}\label{eq:gamma}
+ \gamma\,n_d\log\Big(1+\frac{2B}\eta\Big)\le\frac{c_1\eta^2}{2\kappa^2}.
+\end{equation}
+Let $R=\lfloor\gamma N\rfloor$ and $k_N=\max(N,2b_N)$. By \cref{prop:median}(a), $\Med_N(k_N)\le1+\eta$ for large $N$. So \eqref{eq:cond} holds, and the event of \cref{lem:small} has probability at least $1-e^{-c'N}$ for large $N$, where $c'>0$ depends on $\eta$, $g$ and $d$.
+
+Let $P^{(m)}$, $m\le M_N$, be the blocks of $P_N$. We add zero rows and columns so that all of them have size $b_N$; this does not change the norms. Then $\norm{P_N(\hX^N)}=\max_m\norm{P^{(m)}(\hX^N)}$ and $\norm{P^{(m)}(x)}\le1$. The coefficient dimension of $\widetilde{P^{(m)}}$ is at most $2b_N\le k_N$. By \cref{lem:conc}, for every $m$ and every $r$ with $\gamma N<r\le\min(N,2b_N)$,
+\begin{equation}\label{eq:large}
+ \PP\big(F_{\widetilde{P^{(m)}},r,\kappa}(\hX^N)>1+2\eta\big)\le8\exp\Big(-\frac{c_1\eta^2\gamma}{\kappa^2}N^2\Big).
+\end{equation}
+There are at most $NM_N=e^{o(N^2)}$ pairs $(m,r)$. So, outside an event of probability $e^{-c''N^2}$ for large $N$, none of these events occurs. Now apply \cref{lem:flat} to $\widetilde{P^{(m)}}$ and $\hX^N$. If the vector $z$ has rank $r\le\gamma N$, use \cref{lem:compress}. If $r>\gamma N$, then $\ip z{\widetilde{P^{(m)}}(\hX^N)z}\le1+2\eta$. In both cases $\norm{P^{(m)}(\hX^N)}\le1+4\eta$. With \cref{lem:clip} we get
+\begin{equation}\label{eq:prob}
+ \PP\big(\norm{P_N(X^N)}>1+4\eta\big)\le e^{-cN}
+\end{equation}
+for large $N$, with $c>0$ depending on $\eta$, $g$ and $d$. These probabilities are summable, and $\eta$ is arbitrary. \qed
+
+\subsection{Proof of \texorpdfstring{\cref{thm:small}}{Theorem 3}}\label{sec:proofsmall}
+In both parts the lower bound follows from \cref{prop:lower}. Let $P\in\cP_b$ with $\norm{P(x)}=1$. The vector $z$ of \cref{lem:flat} for $\widetilde P$ has Schmidt rank at most $2b$. So if \eqref{eq:cond} holds with $R=2b$, then on the event of \cref{lem:small} the conclusion of \cref{lem:compress} holds for all $P\in\cP_b$ with $\norm{P(x)}=1$ at once.
+
+(i) Let $\eta=\eps/4$ and choose $L$ and $\gamma$ as in the proof of \cref{thm:blocks}. Let $\delta=\gamma/2$. If $b_N\le\max(1,\delta N)$, then $R=2b_N$ satisfies \eqref{eq:cond} for large $N$, by \eqref{eq:gamma} and \cref{prop:median}(a). The event has probability at least $1-e^{-c'N}$, and on it $\norm{P(\hX^N)}\le1+4\eta=1+\eps$ for all $P\in\cP_{b_N}$ with $\norm{P(x)}=1$. The claim follows from \cref{lem:clip} and the Borel--Cantelli lemma.
+
+(ii) Let $L=\lfloor\frac18\log_2(N/b_N)\rfloor$, which tends to infinity, and $\eta=L^{-2}$, $R=2b_N$. For large $N$ we have $R\le N$ and $\eta\ge64(\log_2N)^{-2}\ge(\log N)^{-2}$, so $\Med_N(R)\le1+\eta$ by \cref{prop:median}(b). Since $4^L\le(N/b_N)^{1/4}$,
+\[
+ y:=\frac{c_1\eta^2N}{2\kappa_L^2}=\frac{2c_1N}{L^4(L+1)^24^{L}}\ge\frac{2c_1N}{L^4(L+1)^2}\Big(\frac{b_N}N\Big)^{1/4}.
+\]
+Dividing by $R=2b_N$ we see that $y/R\ge c_1(N/b_N)^{3/4}L^{-4}(L+1)^{-2}$, which for large $N$ is greater than $n_d\log(1+2BL^2)$, because $L\le\log_2(N/b_N)$. So \eqref{eq:cond} holds. Moreover $y\ge N^{3/4}(\log_2N)^{-7}$ for large $N$, so the event of \cref{lem:small} fails with probability at most $16e^{-y}$, which is summable. On this event \cref{lem:compress} gives $\norm{P(\hX^N)}\le1+(3+12\pi^2B)L^{-2}$ for all $P\in\cP_{b_N}$ with $\norm{P(x)}=1$, and $L\ge\frac1{16}\log_2(N/b_N)$ for large $N$. With \cref{lem:clip} this proves (ii). \qed
+
+\subsection{Proof of \texorpdfstring{\cref{prop:sharp}}{Proposition 4}}\label{sec:proofsharp}
+Let $r$ be an integer with $r>100$ and $r\ge100/\delta$. For all large $N$ the polynomial constructed in \cite[Theorem~1.1 and Section~2]{Shm} has two variables, degree bounded in terms of $r$, and coefficients that are direct sums of matrices of size $m=\lfloor100N/r\rfloor\le\delta N$. The blocks are indexed by the $r$-tuples of elements of a set $K_m\subset U(m)$ with at most $9^{2m^2}$ elements. Hence there are at most $9^{2rm^2}\le\exp(20000\log9\,N^2/r)$ blocks. By \cite[Theorem~1.1(4)]{Shm} the lower limit of $\norm{P_N(X^N)}/\norm{P_N(x)}$ is almost surely greater than $2$. If $r$ is the smallest integer allowed, then $20000\log9/r\to0$ as $\delta\to0$. \qed
+
+\section{Band matrices}\label{sec:band}
+
+\begin{proof}[Proof of \cref{thm:band}]
+The lower bounds are contained in \cref{prop:lower}. Let $P$ have coefficients in $M_D(\CC)$, width at most $w\ge1$ and $\norm{P(x)}=1$. Divide the index set $\{1,\dots,D\}$ into consecutive intervals $S_1,S_2,\dots$ of length $w$, the last one possibly shorter. If $|i-j|\ge2$, then an index in $S_i$ and an index in $S_j$ differ by more than $w$. So the coefficients of $P$ have no entries between $S_i$ and $S_j$. Let $v$ be a unit eigenvector of $T=\widetilde P(\hX^N)$ for $\lmax(T)=\norm T=\norm{P(\hX^N)}$, and let $v_i$ be its component in $\CC^{S_i}\otimes\CC^2\otimes\CC^N$, where $\CC^2$ carries the two rows of the matrix in \eqref{eq:dil}. In \cref{lem:ims}
+\[
+ a_1\le\norm T\sum_i\norm{v_i}\norm{v_{i+1}}\le\norm T,\qquad a_h=0\quad(h\ge2).
+\]
+Let $L\ge3$, so that $\pi^2/(L+1)^2<1$. For $k\in\ZZ$ let $P_{(k)}$ be the compression of $P$ to the indices in $S_{k+1}\cup\dots\cup S_{k+L}$. By \cref{lem:ims} there is $k$ with
+\begin{equation}\label{eq:window}
+ \norm{P_{(k)}(\hX^N)}\ge\Big(1-\frac{\pi^2}{(L+1)^2}\Big)\norm{P(\hX^N)} .
+\end{equation}
+There are at most $D+L$ values of $k$ for which $P_{(k)}$ is not zero. Each $P_{(k)}$ has coefficient dimension at most $Lw$, and $\norm{P_{(k)}(x)}\le1$.
+
+(i) Fix $L$. The direct sum of $1$ and of the $P_{(k)}$ formed from $P_N/\norm{P_N(x)}$ is $(D_N+L+1,Lw_N)$-block diagonal. By \cref{lem:clip}, almost surely $\hX^N=X^N$ for large $N$, so \eqref{eq:window} can be used with $X^N$. With \cref{thm:blocks} we get
+\[
+ \limsup_N\frac{\norm{P_N(X^N)}}{\norm{P_N(x)}}\le\Big(1-\frac{\pi^2}{(L+1)^2}\Big)^{-1}
+\]
+almost surely. Let $L\to\infty$ through the integers.
+
+(ii) Let $L_N=3+\lfloor\log(N/w_N)\rfloor$ and $b_N=L_Nw_N$. Then $b_N=o(N)$ and $\log(N/b_N)\ge\frac12\log(N/w_N)$ for large $N$. By \cref{thm:small}(ii), almost surely for all large $N$, all the polynomials $P_{(k)}$ that arise from all $P$ of degree at most $d$, width at most $w_N$ and norm $\norm{P(x)}=1$ satisfy $\norm{P_{(k)}(X^N)}\le1+4C\log^{-2}(N/w_N)$. Now use \eqref{eq:window} and \cref{lem:clip} as in (i).
+\end{proof}
+
+\begin{remark}\label{rem:lattice}
+The same proof works for coefficients indexed by a finite subset of $\ZZ^\nu$ with $(A_v)_{ij}=0$ when some coordinate of $i-j$ exceeds $w$ in absolute value. One applies \cref{lem:ims} in the $\nu$ coordinates one after the other, which costs a factor $1-\pi^2/(L+1)^2$ each time, and the windows have at most $(Lw)^\nu$ indices. For fixed $\nu$ the conditions are $\log D_N=o(N^2)$ and $\log(1+w_N)=o(N)$ in part (i), and $w_N^\nu=o(N)$ in part (ii).
+\end{remark}
+
+\section{Choices that depend on the matrices}\label{sec:info}
+
+\begin{proof}[Proof of \cref{thm:info}]
+Let $\eta=\eps/4$ and let $L,\kappa,\gamma$ be as in the proof of \cref{thm:blocks}. Let $\mathcal E_1$ be the event that $\hX^N\ne X^N$ or that the event of \cref{lem:small} with $R=\lfloor\gamma N\rfloor$ fails. It depends on $X^N$ only, and $\PP(\mathcal E_1)\le e^{-c'N}$ for large $N$. For a nonzero polynomial $P$ with coefficients of dimension $b\le b_N$ let $\bar P=P/\norm{P(x)}$, and let $\mathcal E_2$ be the set of pairs $(P,Y)$ such that
+\[
+ F_{\widetilde{\bar P},r,\kappa}(\widehat Y)>1+2\eta\quad\text{for some integer }r\text{ with }\gamma N<r\le\min(N,2b),
+\]
+where $\widehat Y$ is defined from $Y$ as $\hX^N$ is from $X^N$. The proof of \cref{thm:blocks} shows that $\norm{P_N(X^N)}\le(1+\eps)\norm{P_N(x)}$ unless $\mathcal E_1$ occurs or $(P_N,X^N)\in\mathcal E_2$.
+
+Let $p$ be the probability of $\mathcal E_2$ under the joint law of $(P_N,X^N)$ and $q$ its probability under the product of the marginal laws. Under the product law we may condition on $P_N$, and \eqref{eq:large} gives $q\le8N\exp(-c_1\eta^2\gamma N^2/\kappa^2)\le e^{-c''N^2}$ for large $N$, with $c''>0$ and a bound on $N$ that depend only on $\eps$, $g$, $d$ and the sequence $b_N$. Relative entropy does not increase under measurable maps, so
+\[
+ I(P_N;X^N)\ge p\log\frac pq+(1-p)\log\frac{1-p}{1-q}\ge p\log\frac1q-\log2\ge pc''N^2-\log2,
+\]
+because $-p\log p-(1-p)\log(1-p)\le\log2$. This bounds $p$, and the first claim follows. The second one follows from the first and \cref{prop:lower}.
+\end{proof}
+
+\section*{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Let $1<\alpha<2$. Does \eqref{eq:sc} hold for all polynomials of bounded degree with coefficients that generate $M_{D_N}(\CC)$, $D_N\le\exp(N^\alpha)$? This is the remaining part of Pisier's question. In the proof of \cref{thm:blocks} the union bound over the ranks $r>\gamma N$ leaves room for it. What is missing is a bound $1+o(1)$ for the median of $F_{Q,r,\kappa}(X^N)$, $r>\gamma N$, for one polynomial $Q$ of such a dimension. We take it from the median of the norm, which is known only for $D_N=e^{o(N)}$.
+
+\item For which coefficients of dimension $\exp(N^\alpha)$ is there a decomposition that replaces the windows of \cref{thm:band}? The proof needs a partition of the index set such that the coefficients connect only nearby parts and such that a bounded number of consecutive parts has dimension $e^{o(N)}$. For coefficients indexed by the vertices of an expander graph or of a regular tree the boundary of a finite window is not small compared with the window, and \cref{lem:ims} gives nothing.
+
+\item Fix $g$ and $d$ and let $\rho(\beta)$ be the smallest number such that almost surely the supremum of $\norm{P(X^N)}/\norm{P(x)}$ over $P\in\cP_{\lfloor\beta N\rfloor}$ has upper limit at most $\rho(\beta)$. \cref{thm:small}(i) shows that $\rho(\beta)\to1$ as $\beta\to0$. How does $\rho(\beta)-1$ behave for small $\beta$? \cref{prop:sharp} gives a lower bound only when $d$ grows as $\beta$ decreases, and the proof of \cref{thm:small} gives an upper bound that is logarithmic in $\beta$, because the flatness $\kappa_L$ in \cref{lem:flat} grows exponentially in $L$.
+
+\item What is the correct order of the excess in \cref{thm:small}(ii) for $b_N=N^\beta$ with $\frac12\le\beta<1$? For $\beta<\frac12$ a net over all coefficients gives a power of $1/N$, and for a fixed polynomial the bound of \cite[Corollary~1.4]{CGvH} is of order $\sqrt{\log N/N}$ in case (G). Our bound loses at the step from an eigenvector to a flat vector.
+
+\item Do \cref{thm:blocks,thm:small} hold for independent random permutation matrices, restricted to the orthogonal complement of the constant vector? Strong convergence is due to Bordenave and Collins~\cite{BC19}. The proof here uses that a form at a vector of Schmidt rank $r$ deviates by $\eta$ with probability at most $e^{-c\eta^2Nr}$. For permutations an excess can have a probability that is only a power of $1/N$ \cite[\S1.2.4]{CGvH}, and \cref{lem:conc} has no analogue.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement
+No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the
+Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through
+its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked with the Brain framework~\cite{BrainFramework} and with Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods. It is described in~\cite{MathBrainPaper}.
+
+\section*{Code and data}
+No computer program and no data were used for the proofs. Math Brain, the shared memory in which the AI systems record and look up claims and proofs, is at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of the author's research project on AI systems proving mathematical problems. The question is due to Pisier~\cite{Pis14}. The results rest on the theorem of Chen, Garza-Vargas and van Handel~\cite{CGvH}, on the concentration inequality of Meckes and Meckes~\cite{MM13} and, for Haar unitaries, on the coupling of Collins and Male~\cite{CM14} and the remark of de la Salle recorded in~\cite{CGvH}.
+In December 2026 Codex (OpenAI) found the proofs of \cref{thm:blocks,thm:info}, of \cref{thm:small}(ii), of \cref{thm:band}(i) and of the qualitative form of \cref{thm:band}(ii). This includes the localisation in the Schmidt coefficients and the direct proof of \cref{prop:lower}. Claude Opus 5.6 (Anthropic) checked these proofs, derived the three localisation steps from the single \cref{lem:ims}, wrote out the case of Haar unitaries in \cref{prop:median}, added \cref{thm:small}(i), the rate in \cref{thm:band}(ii) and \cref{rem:lattice}, and wrote the text. A separate instance of Claude Opus 5.6, which was given only the paper, derived the proofs again and found no false step. It pointed out earlier uses of two of the ideas, which are now cited. Claude Opus 5.6 and Claude Fable 5.2 (Anthropic) checked the new citations against their sources and made the last corrections.
+No mathematician has read the proofs. These checks are not peer review or formal verification.
+The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+{\small
+\begin{thebibliography}{99}
+
+\bibitem{BBvH23}
+A.~S.~Bandeira, M.~T.~Boedihardjo and R.~van Handel,
+\emph{Matrix concentration inequalities and free probability},
+Invent.\ Math.\ \textbf{234} (2023), 419--487. \url{https://doi.org/10.1007/s00222-023-01204-6}
+
+\bibitem{BC19}
+C.~Bordenave and B.~Collins,
+\emph{Eigenvalues of random lifts and polynomials of random permutation matrices},
+Ann.\ of Math.\ (2) \textbf{190} (2019), 811--875. \url{https://doi.org/10.4007/annals.2019.190.3.3}
+
+\bibitem{BC24}
+C.~Bordenave and B.~Collins,
+\emph{Norm of matrix-valued polynomials in random unitaries and permutations},
+preprint, arXiv:2304.05714.
+
+\bibitem{BLM13}
+S.~Boucheron, G.~Lugosi and P.~Massart,
+\emph{Concentration Inequalities: A Nonasymptotic Theory of Independence},
+Oxford University Press, 2013.
+
+\bibitem{CC26}
+M.~Caspers and E.~Chen,
+\emph{Strongly convergent matrix models for $q$-Gaussian algebras},
+preprint, arXiv:2607.15100.
+
+\bibitem{CGvH}
+C.-F.~Chen, J.~Garza-Vargas and R.~van Handel,
+\emph{A new approach to strong convergence II. The classical ensembles},
+Geom.\ Funct.\ Anal.\ \textbf{36} (2026), 831--890. \url{https://doi.org/10.1007/s00039-026-00744-2}. Numbering as in arXiv:2412.00593v3.
+
+\bibitem{CGP22}
+B.~Collins, A.~Guionnet and F.~Parraud,
+\emph{On the operator norm of non-commutative polynomials in deterministic matrices and iid GUE matrices},
+Camb.\ J.\ Math.\ \textbf{10} (2022), 195--260.
+
+\bibitem{CM14}
+B.~Collins and C.~Male,
+\emph{The strong asymptotic freeness of Haar and deterministic matrices},
+Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ (4) \textbf{47} (2014), 147--163. \url{https://doi.org/10.24033/asens.2211}
+
+\bibitem{CFKS}
+H.~L.~Cycon, R.~G.~Froese, W.~Kirsch and B.~Simon,
+\emph{Schr\"odinger Operators with Application to Quantum Mechanics and Global Geometry},
+Springer, 1987.
+
+\bibitem{HT05}
+U.~Haagerup and S.~Thorbj{\o}rnsen,
+\emph{A new application of random matrices: $\mathrm{Ext}(C^*_{\mathrm{red}}(F_2))$ is not a group},
+Ann.\ of Math.\ (2) \textbf{162} (2005), 711--775. \url{https://doi.org/10.4007/annals.2005.162.711}
+
+\bibitem{MdlS}
+M.~Magee and M.~de la Salle,
+\emph{Strong asymptotic freeness of Haar unitaries in quasi-exponential dimensional representations},
+Geom.\ Funct.\ Anal.\ \textbf{36} (2026), 152--200. \url{https://doi.org/10.1007/s00039-026-00730-8}. Numbering as in arXiv:2409.03626.
+
+\bibitem{MM13}
+E.~S.~Meckes and M.~W.~Meckes,
+\emph{Spectral measures of powers of random matrices},
+Electron.\ Commun.\ Probab.\ \textbf{18} (2013), 1--13. \url{https://doi.org/10.1214/ECP.v18-2551}. Numbering as in arXiv:1210.2681.
+
+\bibitem{Par22}
+F.~Parraud,
+\emph{On the operator norm of non-commutative polynomials in deterministic matrices and iid Haar unitary matrices},
+Probab.\ Theory Related Fields \textbf{182} (2022), 751--806.
+
+\bibitem{Par24}
+F.~Parraud,
+\emph{The spectrum of a tensor of random and deterministic matrices},
+preprint, arXiv:2410.04481.
+
+\bibitem{Pis12}
+G.~Pisier,
+\emph{Quantum expanders and geometry of operator spaces},
+J.\ Eur.\ Math.\ Soc.\ \textbf{16} (2014), 1183--1219. Numbering as in arXiv:1209.2059v11.
+
+\bibitem{Pis14}
+G.~Pisier,
+\emph{Random matrices and subexponential operator spaces},
+Israel J.\ Math.\ \textbf{203} (2014), 223--273. \url{https://doi.org/10.1007/s11856-014-1069-0}
+
+\bibitem{Shm}
+Y.~Shmalo,
+\emph{Strong convergence with matrix coefficients fails at every positive quadratic exponent},
+preprint, 2026, Zenodo. \url{https://doi.org/10.5281/zenodo.24990603}
+
+\bibitem{Smi83}
+R.~R.~Smith,
+\emph{Completely bounded maps between $C^*$-algebras},
+J.\ London Math.\ Soc.\ (2) \textbf{27} (1983), 157--166.
+
+\bibitem{vH25}
+R.~van Handel,
+\emph{The strong convergence phenomenon},
+survey for Current Developments in Mathematics 2025, preprint, arXiv:2507.00346.
+
+\bibitem{VDN92}
+D.~V.~Voiculescu, K.~J.~Dykema and A.~Nica,
+\emph{Free Random Variables},
+CRM Monograph Series \textbf{1}, Amer.\ Math.\ Soc., 1992.
+
+\bibitem{BrainFramework}
+\emph{Brain framework}, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+
+\bibitem{MathBrainRepo}
+\emph{Math Brain: public snapshot, code and tests}, 2026. \url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+preprint, 2026, Zenodo. \url{https://doi.org/10.5281/zenodo.24150837}
+
+\end{thebibliography}
+}
+
+\section*{Notation}
+\noindent
+\begin{tabular}{@{}p{0.17\textwidth}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+$g$, $d$ & number of variables; bound on the degree & \cref{sec:question} & \cref{sec:question}\\
+$X^N$, $x$ & random tuple; limiting free tuple & \cref{sec:question} & \cref{sec:question}\\
+$M_N$, $b_N$ & number of different blocks; bound on their size & \cref{sec:results} & \cref{def:block}\\
+$\cP_b$ & nonzero polynomials with coefficients in $M_b(\CC)$ & \cref{sec:results} & \cref{thm:small}\\
+$w_N$ & bound on the width of band matrices & \cref{sec:results} & \cref{def:block}\\
+$I(A;B)$ & mutual information in nats & \cref{sec:results} & \cref{thm:info}\\
+$\cW$, $n_d$ & words of length at most $d$; their number & \cref{sec:words} & \cref{sec:words}\\
+$C_0$, $B$ & bound for coordinates; bound for sums over words & \cref{sec:words} & \cref{lem:coord}, \eqref{eq:B}\\
+$\widetilde P$, $\lmax$ & self-adjoint dilation; top of the spectrum & \cref{sec:words} & \eqref{eq:dil}\\
+$\hX^N$ & tuple projected to norm at most $3$ & \cref{sec:conc} & \cref{lem:clip}\\
+$\norm z_{\mathrm{op}}$, $\norm\cdot_2$ & largest Schmidt coefficient; Hilbert--Schmidt norm & \cref{sec:conc} & \cref{sec:conc}\\
+$F_{Q,r,\kappa}$ & largest value of the form on flat vectors & \cref{sec:conc} & \cref{lem:conc}\\
+$c_1$ & constant in the concentration inequality & \cref{sec:conc} & \cref{lem:conc}\\
+$\Med_N(k)$ & largest median at coefficient dimension at most $k$ & \cref{sec:median} & \cref{prop:median}\\
+$\psi$, $L$ & window function; its length & \cref{sec:loc} & \cref{lem:ims}\\
+$\kappa_L$ & flatness $(L+1)2^{L-1}$ & \cref{sec:loc} & \cref{lem:flat}\\
+$R$, $\gamma$ & bound for small ranks; $R=\lfloor\gamma N\rfloor$ & \cref{sec:blocks} & \cref{lem:small}, \eqref{eq:gamma}\\
+\bottomrule
+\end{tabular}
+
+\end{document}
