@@ -1,5 +1,7 @@
 # Strong convergence with block and banded matrix coefficients
 
+Zenodo: [doi:10.5281/zenodo.25627188](https://doi.org/10.5281/zenodo.25627188) (all versions).
+
 Yitzchak Shmalo
 
 Independent GUE matrices or Haar unitaries X^N of size N converge strongly to a free family x: the norm of P(X^N)
