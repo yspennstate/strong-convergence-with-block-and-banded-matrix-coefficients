@@ -22,4 +22,4 @@ The case of a general irreducible family of dimension exp(N^a), 1 < a < 2, remai
 
 ## Contents
 
-- `paper.tex`, `paper.pdf`: the paper. No programs were used.
+- `paper.tex`, [`paper.pdf`](paper.pdf): the paper. No programs were used.
